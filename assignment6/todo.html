@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 8 – To-Do List</title>
+</head>
+<body style="font-family: Arial, sans-serif; background: linear-gradient(to right, #fbc2eb, #a6c1ee); display:flex; flex-direction:column; align-items:center;">
+
+  <nav style="background: white; padding: 12px; text-align: center; border-radius: 8px; margin: 25px 0;">
+    <a href="index.html" style="margin: 0 15px; text-decoration: none; color: #5b2e90; font-weight: bold;">Task 0–1</a>
+    <a href="dom.html" style="margin: 0 15px; text-decoration: none; color: #5b2e90; font-weight: bold;">Task 2–4</a>
+    <a href="events.html" style="margin: 0 15px; text-decoration: none; color: #5b2e90; font-weight: bold;">Task 5–7</a>
+    <a href="todo.html" style="margin: 0 15px; text-decoration: none; color: #5b2e90; font-weight: bold;">Task 8</a>
+  </nav>
+
+  <div style="display:flex; gap:40px; padding:30px;">
+    <div style="background:white; padding:25px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); width:300px;">
+      <h2>To-Do List</h2>
+      <div id="taskList"></div>
+    </div>
+
+    <div style="background:white; padding:25px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); width:300px;">
+      <h2>Add New Task</h2>
+      <form id="taskForm">
+        <input type="text" id="title" placeholder="* Title" required style="width:100%;padding:8px;margin-bottom:10px;">
+        <textarea id="desc" rows="4" placeholder="* Description" required style="width:100%;padding:8px;margin-bottom:10px;"></textarea>
+        <button type="submit" style="width:100%;padding:10px;background:#5b2e90;color:white;border:none;border-radius:6px;cursor:pointer;">Add Task</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('taskForm');
+    const list = document.getElementById('taskList');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('title').value.trim();
+      const desc = document.getElementById('desc').value.trim();
+
+      if (!title || !desc) {
+        alert('Please fill out both fields!');
+        return;
+      }
+
+      const taskDiv = document.createElement('div');
+      taskDiv.style.background = '#fafafa';
+      taskDiv.style.border = '1px solid #ddd';
+      taskDiv.style.padding = '10px';
+      taskDiv.style.marginBottom = '10px';
+      taskDiv.style.borderRadius = '8px';
+      taskDiv.innerHTML = `<h4>${title}</h4><p>${desc}</p><button onclick="this.parentElement.remove()" style="color:red;border:none;background:none;float:right;font-size:32px;font-weight: bold;cursor: pointer;">×</button>`;
+
+      list.appendChild(taskDiv);
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
